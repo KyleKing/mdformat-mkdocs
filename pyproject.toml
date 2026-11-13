@@ -9,7 +9,12 @@ authors = [
 classifiers = [
   "Intended Audience :: Developers",
   "License :: OSI Approved :: MIT License",
-  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = [
@@ -151,7 +156,7 @@ known-first-party = ['mdformat_mkdocs', 'tests']
   'assert', # Use of `assert` detected
   'import-private-name', # Private name import `_<>` from external module
   'missing-return-type-private-function', # Missing return type annotation for private function `test_make_diffable`
-  'missing-return-type-undocumented-public-function', # Missing return type annotation for public function
+  'missing-return-type-public-function', # Missing return type annotation for public function
   'missing-type-function-argument', # Missing type annotation for function argument
   'pytest-missing-fixture-name-underscore', # flake8-pytest-style: fixture does not return
   'undocumented-public-function', # Missing docstring in public function

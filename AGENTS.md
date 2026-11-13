@@ -159,8 +159,8 @@ Link-boundary detection using bracket counting (`text_before.count("[") - text_b
 
 Configuration can be passed via:
 
-1. CLI argument, e.g. the scaffolded `--argument` flag
-1. TOML config file (`.mdformat.toml`):
+1. CLI arguments declared in `add_cli_argument_group` in plugin.py (the scaffold ships a `--argument` example flag)
+1. TOML config file (`.mdformat.toml`), with keys under `[plugin.mkdocs]` matching the declared flags:
     ```toml
     [plugin.mkdocs]
     argument = true
