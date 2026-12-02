@@ -29,15 +29,22 @@ jobs:
         with:
           branch: main
           changelog: false
+          push: false
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
-      # Tags pushed with GITHUB_TOKEN do not trigger tests.yml, so dispatch it on the tag.
       # REVISION == PREVIOUS_REVISION means commitizen found nothing to release.
-      - name: Dispatch the publish
+      # One atomic push: a rejected branch push must not leave the tag behind.
+      - name: Push the bump commit and tag together
         if: env.REVISION != env.PREVIOUS_REVISION
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="$(git tag --points-at HEAD | head -n1)"
           test -n "$TAG"
-          gh workflow run tests.yml --ref "$TAG"
+          git push --atomic origin HEAD:main "refs/tags/$TAG"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+
+      # Tags pushed with GITHUB_TOKEN do not trigger tests.yml, so dispatch it on the tag.
+      - name: Dispatch the publish
+        if: env.TAG != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run tests.yml --ref "$TAG"
