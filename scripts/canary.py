@@ -132,7 +132,7 @@ class CheckResult:
         return "\n".join(lines)
 
 
-# Not "tmp" — tox wipes the env_tmp_dir at the start of every run, which would
+# Not "tmp": tox wipes the env_tmp_dir at the start of every run, which would
 # defeat clone caching. "cache" persists until `tox -e canary --recreate`.
 _CANARY_DIR = Path(__file__).parent.parent / ".tox" / "canary" / "cache"
 
@@ -286,7 +286,7 @@ def _print_results(results: list[CheckResult]) -> None:
             total = sum(count for _, count in warnings)
             print(
                 f"      WARN  formatting introduced {total} markup escape(s) in "
-                f"{len(warnings)} file(s) — review for broken autorefs/links:"
+                f"{len(warnings)} file(s), review for broken autorefs/links:"
             )
             for path, count in warnings[:10]:
                 print(f"        {count:>4}  {path}")

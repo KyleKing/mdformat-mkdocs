@@ -1,0 +1,43 @@
+---
+name: Bump Version
+
+"on":
+  push:
+    branches: [main]
+  workflow_dispatch: null
+
+# Queue instead of cancelling: a cancelled run can leave the bump commit pushed without its tag.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  bump-version:
+    if: "!startsWith(github.event.head_commit.message, 'bump:')"
+    runs-on: ubuntu-latest
+    name: Bump version, tag, and dispatch the publish
+    permissions:
+      actions: write
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Bump version and tag
+        uses: commitizen-tools/commitizen-action@338bbd841b75aaee6bf5340e1fa12f6ab58ff9ff # master
+        with:
+          branch: main
+          changelog: false
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      # Tags pushed with GITHUB_TOKEN do not trigger tests.yml, so dispatch it on the tag.
+      # REVISION == PREVIOUS_REVISION means commitizen found nothing to release.
+      - name: Dispatch the publish
+        if: env.REVISION != env.PREVIOUS_REVISION
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="$(git tag --points-at HEAD | head -n1)"
+          test -n "$TAG"
+          gh workflow run tests.yml --ref "$TAG"

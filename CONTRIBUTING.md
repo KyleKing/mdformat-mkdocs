@@ -95,20 +95,6 @@ Before publishing for the first time, configure Trusted Publishing on PyPI:
 
 ### Publishing a Release
 
-Use `commitizen` to bump versions (in `pyproject.toml` and `mdformat_mkdocs/__init__.py`) and create a tagged commit:
+The `Bump Version` workflow runs on every push to `main`. When commits since the last tag include a `feat`, `fix`, or breaking change, it runs `commitizen` to bump the version (in `pyproject.toml` and `mdformat_mkdocs/__init__.py`), pushes the `bump:` commit and `v<version>` tag, and dispatches `tests.yml` on that tag, which builds and publishes to PyPI.
 
-```sh
-# Dry run to preview the version bump
-tox -e cz -- --dry-run
-
-# Automatically bump version based on conventional commits
-tox -e cz
-
-# Or manually specify the increment type
-tox -e cz -- --increment PATCH  # or MINOR or MAJOR
-
-# Push the commit and tag
-git push origin main --tags
-```
-
-The GitHub Action then builds and publishes to PyPI.
+To preview or bump by hand, run `tox -e cz -- --dry-run` or `tox -e cz -- --increment PATCH` (or `MINOR`, `MAJOR`), then `git push origin main --follow-tags`. The tag push triggers the same publish.
