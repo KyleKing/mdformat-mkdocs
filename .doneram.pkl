@@ -7,6 +7,6 @@
 // project added itself, e.g. a declared dependency in pyproject.toml, a
 // tool in mise.toml, or a CDN URL in a template it wrote.
 
-amends "package://github.com/kyleking/doneram/releases/download/v3.2.3/doneram@3.2.3#/Config.pkl"
+amends "package://github.com/kyleking/doneram/releases/download/v3.2.4/doneram@3.2.4#/Config.pkl"
 
 tools = new {}
