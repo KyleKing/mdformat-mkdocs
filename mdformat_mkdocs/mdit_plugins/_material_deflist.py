@@ -102,8 +102,8 @@ def render_material_definition_body(
 
 def escape_deflist(
     text: str,
-    node: RenderTreeNode,  # noqa: ARG001
-    context: RenderContext,  # noqa: ARG001
+    node: RenderTreeNode,  # ruff: ignore[unused-function-parameter]
+    context: RenderContext,  # ruff: ignore[unused-function-parameter]
 ) -> str:
     """Escape line starting ":" which would otherwise be parsed as a definition list."""
     pattern = re.compile(r"^[:~] ")

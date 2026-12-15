@@ -114,30 +114,30 @@ target-version = 'py310'
 [tool.ruff.lint]
 ignore = [
   'assert', # Use of `assert` detected
-  'blind-except', # Do not catch blind exception: `Exception`
-  'boolean-type-hint-positional-argument', # Boolean-typed positional argument in function definition
-  'docstring-missing-returns', # `return` is not documented in docstring
-  'docstring-missing-yields', # `yield` is not documented in docstring
-  'incorrect-blank-line-before-class', # "1 blank line required before class docstring" (Conflicts with D211)
-  'invalid-argument-name', # Argument name `startLine` should be lowercase
+  'boolean-annotated-positional-parameter', # Boolean-typed positional argument in function definition
+  'catch-exception-or-base-exception', # Do not catch blind exception: `Exception`
+  'incorrect-blank-line-before-class-docstring', # "1 blank line required before class docstring" (Conflicts with D211)
   'invalid-todo-tag', # Invalid TODO tag: `FIXME`
   'line-contains-fixme', # Line contains FIXME
   'line-contains-hack', # Line contains HACK
   'line-contains-todo', # Line contains TODO
   'line-too-long', # Line too long (89 > 88)
   'missing-copyright-notice', # Missing copyright notice at top of file
+  'missing-docstring-returns-section', # `return` is not documented in docstring
+  'missing-docstring-yields-section', # `yield` is not documented in docstring
   'missing-todo-author', # Missing author in TODO; try: `# TODO(<author_name>): ...`
   'missing-todo-link', # Missing issue link on the line following this TODO
   'missing-trailing-comma', # missing-trailing-comma
-  'missing-type-args', # Missing type annotation for `*args`
-  'missing-type-kwargs', # Missing type annotation for `**kwargs`
   'mixed-case-variable-in-class-scope', # Variable `lineMax` in class scope should not be mixedCase
-  'multi-line-summary-second-line', # "Multi-line docstring summary should start at the second line" (Conflicts with D212)
-  'raise-vanilla-args', # Avoid specifying long messages outside the exception class
-  'raw-string-in-exception', # Exception must not use a string literal, assign to variable first
-  'too-many-arguments', # Too many arguments in function definition (6 > 5)
+  'multiline-docstring-summary-on-first-line', # "Multi-line docstring summary should start at the second line" (Conflicts with D212)
+  'non-lowercase-parameter-name', # Argument name `startLine` should be lowercase
+  'raise-exception-with-message', # Avoid specifying long messages outside the exception class
+  'string-literal-in-exception', # Exception must not use a string literal, assign to variable first
+  'too-many-parameters', # Too many arguments in function definition (6 > 5)
   'typing-only-standard-library-import', # Move standard library import `argparse` into a type-checking block (for beartype)
   'typing-only-third-party-import', # Move third-party import `mdformat.renderer.typing.Postprocess` into a type-checking block (for beartype)
+  'unannotated-args', # Missing type annotation for `*args`
+  'unannotated-kwargs', # Missing type annotation for `**kwargs`
 ]
 preview = true
 select = ['ALL']
@@ -155,13 +155,13 @@ known-first-party = ['mdformat_mkdocs', 'tests']
 'tests/*.py' = [
   'assert', # Use of `assert` detected
   'import-private-name', # Private name import `_<>` from external module
-  'missing-return-type-private-function', # Missing return type annotation for private function `test_make_diffable`
-  'missing-return-type-public-function', # Missing return type annotation for public function
-  'missing-type-function-argument', # Missing type annotation for function argument
+  'missing-return-annotation-for-private-function', # Missing return type annotation for private function `test_make_diffable`
+  'missing-return-annotation-for-public-function', # Missing return type annotation for public function
   'pytest-missing-fixture-name-underscore', # flake8-pytest-style: fixture does not return
+  'unannotated-parameter', # Missing type annotation for function argument
   'undocumented-public-function', # Missing docstring in public function
   'undocumented-public-module', # Missing docstring in public module
-  'unused-function-argument', # Unused function argument: `line`
+  'unused-function-parameter', # Unused function argument: `line`
 ]
 
 [tool.ruff.lint.pydocstyle]
@@ -218,7 +218,7 @@ commands = [
   ["ruff", "check", ".", "--fix", {default = [], extend = true, replace = "posargs"}],
   ["ruff", "format", "."],
 ]
-deps = "ruff>=0.14.5"
+deps = "ruff>=0.17.7"
 description = "Optionally, specify: '-- --unsafe-fixes'"
 skip_install = true
 

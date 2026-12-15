@@ -27,7 +27,7 @@ def _print(content: str, show_whitespace: bool) -> None:
         print((visible_indents if show_whitespace else indent) + content)  # ruff:ignore[print]
 
 
-def print_text(output: str, expected: str, show_whitespace: bool = False) -> None:  # ruff:ignore[boolean-default-value-positional-argument]
+def print_text(output: str, expected: str, show_whitespace: bool = False) -> None:  # ruff:ignore[boolean-positional-parameter-default]
     """Conditional print text for debugging."""
     if _SHOW_TEXT:
         print("--  Output  --")  # ruff:ignore[print]

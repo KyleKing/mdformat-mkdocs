@@ -146,12 +146,12 @@ def update_mdit(mdit: MarkdownIt) -> None:
         mdit.use(mkdocstrings_crossreference_plugin)
 
 
-def _render_node_content(node: RenderTreeNode, context: RenderContext) -> str:  # noqa: ARG001
+def _render_node_content(node: RenderTreeNode, context: RenderContext) -> str:  # ruff: ignore[unused-function-parameter]
     """Return node content without additional processing."""
     return node.content
 
 
-def _render_math_inline(node: RenderTreeNode, context: RenderContext) -> str:  # noqa: ARG001
+def _render_math_inline(node: RenderTreeNode, context: RenderContext) -> str:  # ruff: ignore[unused-function-parameter]
     """Render inline math with original delimiters."""
     markup = node.markup
     content = node.content
@@ -190,7 +190,7 @@ def _split_math_block_content(content: str) -> tuple[str, str, str]:
     return unquoted.strip(), leading_sep, trailing_sep
 
 
-def _render_math_block(node: RenderTreeNode, context: RenderContext) -> str:  # noqa: ARG001
+def _render_math_block(node: RenderTreeNode, context: RenderContext) -> str:  # ruff: ignore[unused-function-parameter]
     """Render block math with original delimiters."""
     markup = node.markup
     cleaned_content, leading_sep, trailing_sep = _split_math_block_content(node.content)
@@ -201,7 +201,7 @@ def _render_math_block(node: RenderTreeNode, context: RenderContext) -> str:  # 
     return f"$${leading_sep}{cleaned_content}{trailing_sep}$$"
 
 
-def _render_math_block_eqno(node: RenderTreeNode, context: RenderContext) -> str:  # noqa: ARG001
+def _render_math_block_eqno(node: RenderTreeNode, context: RenderContext) -> str:  # ruff: ignore[unused-function-parameter]
     """Render block math with equation label."""
     markup = node.markup
     label = node.info
@@ -213,18 +213,18 @@ def _render_math_block_eqno(node: RenderTreeNode, context: RenderContext) -> str
     return f"$${leading_sep}{cleaned_content}{trailing_sep}$$ ({label})"
 
 
-def _render_amsmath(node: RenderTreeNode, context: RenderContext) -> str:  # noqa: ARG001
+def _render_amsmath(node: RenderTreeNode, context: RenderContext) -> str:  # ruff: ignore[unused-function-parameter]
     """Render amsmath environment."""
     # Content already includes \begin{} and \end{}
     return node.content
 
 
-def _render_meta_content(node: RenderTreeNode, context: RenderContext) -> str:  # noqa: ARG001
+def _render_meta_content(node: RenderTreeNode, context: RenderContext) -> str:  # ruff: ignore[unused-function-parameter]
     """Return node content without additional processing."""
     return node.meta.get("content", "")
 
 
-def _render_inline_content(node: RenderTreeNode, context: RenderContext) -> str:  # noqa: ARG001
+def _render_inline_content(node: RenderTreeNode, context: RenderContext) -> str:  # ruff: ignore[unused-function-parameter]
     """Render the node's inline content."""
     [inline] = node.children
     return inline.content
@@ -239,7 +239,7 @@ _UNBRACKETED_SPACED_URL_SOURCE = re.compile(r"\]\(([^<>()]*\s[^<>()]*)\)")
 def _fix_links_with_spaced_urls(
     text: str,
     node: RenderTreeNode,
-    context: RenderContext,  # noqa: ARG001
+    context: RenderContext,  # ruff: ignore[unused-function-parameter]
 ) -> str:
     r"""Rewrite links with space-containing URLs to angle-bracket syntax.
 
@@ -363,8 +363,8 @@ def render_admon(node: RenderTreeNode, context: RenderContext) -> str:
 
 
 def render_admon_title(
-    node: RenderTreeNode,  # noqa: ARG001
-    context: RenderContext,  # noqa: ARG001
+    node: RenderTreeNode,  # ruff: ignore[unused-function-parameter]
+    context: RenderContext,  # ruff: ignore[unused-function-parameter]
 ) -> str:
     """Skip rendering the title when called from the `node.children`."""
     return ""

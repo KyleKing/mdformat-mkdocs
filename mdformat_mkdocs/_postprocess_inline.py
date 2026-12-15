@@ -35,7 +35,7 @@ def postprocess_list_wrap(
         return text
     wrap_mode = get_conf(context.options, "wrap")
     if (
-        not isinstance(wrap_mode, int)  # noqa: PLR0916
+        not isinstance(wrap_mode, int)  # ruff: ignore[too-many-boolean-expressions]
         or FILLER_CHAR in text
         or (node.parent and node.parent.type != "paragraph")
         or (
