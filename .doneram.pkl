@@ -9,4 +9,6 @@
 
 amends "package://github.com/kyleking/doneram/releases/download/v3.2.4/doneram@3.2.4#/Config.pkl"
 
+validate = "uv run --all-extras pytest"
+
 tools = new {}

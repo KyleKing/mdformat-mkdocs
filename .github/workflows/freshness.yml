@@ -10,11 +10,45 @@ permissions:
   contents: read
 
 jobs:
-  check:
+  # The plan job applies every update to a throwaway checkout and splits it into
+  # groups: one PR for routine updates, one per major that needs review, and one
+  # per bump that breaks validate.
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      groups: ${{ steps.plan.outputs.groups || '[]' }}
+      plan: ${{ steps.encode.outputs.plan }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # pkl evaluates .doneram.pkl and mise answers the tool resolvers.
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+
+      - uses: kyleking/doneram@0be6415de5a3d8434098e6c1d1c7784c77a9f2ec # v3.2.4
+        with:
+          version: v3.2.4
+
+      - id: plan
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: doneram update --output /tmp/plan.json
+
+      - id: encode
+        run: echo "plan=$(base64 -w0 /tmp/plan.json)" >> "$GITHUB_OUTPUT"
+
+  pr:
+    needs: plan
+    if: needs.plan.outputs.groups != '[]'
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.groups) }}
     env:
       HAS_APP: ${{ secrets.DONERAM_APP_CLIENT_ID != '' }}
     steps:
@@ -23,7 +57,7 @@ jobs:
           persist-credentials: false
 
       # pkl evaluates .doneram.pkl and mise answers the tool resolvers.
-      - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
 
       - uses: kyleking/doneram@0be6415de5a3d8434098e6c1d1c7784c77a9f2ec # v3.2.4
         with:
@@ -32,7 +66,12 @@ jobs:
       - id: check
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: doneram update --output /tmp/doneram.json
+          PLAN: ${{ needs.plan.outputs.plan }}
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          echo "$PLAN" | base64 -d > /tmp/plan.json
+          doneram update --plan /tmp/plan.json --group "$GROUP" --output /tmp/doneram.json
 
       # GITHUB_TOKEN cannot push a branch that edits .github/workflows/**.
       # When the doneram app is installed with secrets set, its scoped
@@ -49,7 +88,7 @@ jobs:
         if: steps.check.outputs.has_upgrades == 'true'
         with:
           token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
-          branch: chore/doneram-updates
+          branch: doneram/${{ matrix.group }}
           draft: true
           title: ${{ steps.check.outputs.title }}
           body: ${{ steps.check.outputs.body }}
